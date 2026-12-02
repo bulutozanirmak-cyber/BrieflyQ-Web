@@ -1,6 +1,6 @@
 {
   "edition": "New York • London Institutional Edition",
-  "published_at": "November 30, 2026",
+  "published_at": "December 02, 2026",
   "ticker": [
     {
       "label": "S&P 500",
@@ -40,16 +40,16 @@
     }
   ],
   "lead_memo": {
-    "slug": "sec-enforcement-synthetic-equity-swap-disclosure-orders",
-    "status": "Cease-and-Desist Enacted",
-    "court": "Securities and Exchange Commission",
-    "docket": "Admin. Proc. File No. 3-21980",
-    "analyst": "Marcus Sterling",
-    "published_at_iso": "2026-11-30T10:00:00.000Z",
-    "title": "SEC Enforces Sweeping Beneficial Ownership Disclosure Rules on Cash-Settled Total Return Swaps under SEA § 13(d)",
-    "bluf": "The Securities and Exchange Commission issued landmark enforcement orders requiring rapid Schedule 13D and 13G disclosures for cash-settled equity swaps. The Commission established that derivative contracts coupled with prime broker rehypothecation rights constitute beneficial ownership under Section 13(d) of the Securities Exchange Act, eliminating private accumulation tactics ahead of M&A bids.",
-    "word_count": 51,
-    "target_asset": "Global Synthetic Equity Derivatives & Prime Broker Desks"
+    "slug": "delaware-chancery-uptier-restructuring-dgcl",
+    "status": "Motion to Dismiss Denied",
+    "court": "Delaware Court of Chancery",
+    "docket": "Civil Action No. 2025-0814-MTZ",
+    "analyst": "Elena Rostova, LL.M.",
+    "published_at_iso": "2026-12-02T10:00:00.000Z",
+    "title": "Delaware Court of Chancery Sustains Minority Shareholder Challenge to $14.2B Debt-Equity Uptier, Invalidating Coercive Exit Amendments under DGCL § 102(b)(7)",
+    "bluf": "Vice Chancellor Morgan T. Zurn denied motions to dismiss in consolidated litigation challenging a $14.2 billion non-pro-rata uptier exchange. The Court ruled that majority creditor-sponsors executing coercive exit amendments violate DGCL § 102(b)(7) loyalty standards, establishing that private credit liability management remains vulnerable to direct shareholder fiduciary review.",
+    "word_count": 48,
+    "target_asset": "Apex Global Restructuring / Private Credit Syndicate"
   },
   "regulatory_radar": [
     {

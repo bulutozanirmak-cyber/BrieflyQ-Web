@@ -1,6 +1,6 @@
 {
   "edition": "New York • London Institutional Edition",
-  "published_at": "December 13, 2026",
+  "published_at": "December 15, 2026",
   "ticker": [
     {
       "label": "S&P 500",
@@ -40,16 +40,16 @@
     }
   ],
   "lead_memo": {
-    "slug": "doj-antitrust-cross-market-hospital-merger-injunction",
-    "status": "Injunction Granted",
-    "court": "U.S. District Court (S.D.N.Y.)",
-    "docket": "Civil Action No. 1:25-cv-04820-KPF",
-    "analyst": "Elena Rostova, LL.M.",
-    "published_at_iso": "2026-12-13T10:00:00.000Z",
-    "title": "DOJ Antitrust Division Secures Federal Injunction Blocking $21B Cross-Market Healthcare Consolidation under Clayton Act § 7",
-    "bluf": "The U.S. District Court for the Southern District of New York blocked the proposed $21 billion merger between OmniHealth Partners and Beacon Health System. Judge Katherine Polk Failla held that cross-market hospital combinations enabling all-or-nothing insurer contracting violate Section 7 of the Clayton Act, halting deal integration procedures.",
-    "word_count": 48,
-    "target_asset": "OmniHealth Partners / Beacon Health System ($21B Merger)"
+    "slug": "chancery-invalidates-advance-notice-bylaws-activist-proxy",
+    "status": "Preliminary Injunction Issued",
+    "court": "Delaware Court of Chancery",
+    "docket": "Civil Action No. 2025-0941-JTL",
+    "analyst": "Jonathan Vance, J.D.",
+    "published_at_iso": "2026-12-15T10:00:00.000Z",
+    "title": "Vice Chancellor Laster Voids Restrictive Advance Notice Bylaws, Safeguarding Stockholder Franchise in $18.5B Proxy Contest",
+    "bluf": "Vice Chancellor J. Travis Laster enjoined incumbent directors of Kestrel Systems from enforcing recently amended advance notice bylaws against an institutional activist slate. The Court held that imposing subjective questionnaire requirements and ten-day compliance windows during an active contest violates the fundamental stockholder franchise under DGCL § 211 and Blasius review.",
+    "word_count": 51,
+    "target_asset": "Kestrel Systems Group (NYSE: KSG)"
   },
   "regulatory_radar": [
     {

@@ -75,6 +75,23 @@ export default function Index() {
           </div>
         </div>
 
+        {allPosts.length === 0 ? (
+          <>
+            <section className="mb-14 rounded-2xl border border-[#1E2536] bg-[#0B0E14] p-8 sm:p-12">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] font-bold text-[10px] uppercase tracking-wider">
+                Editorial Desk
+              </span>
+              <h1 className="mt-5 font-serif text-3xl sm:text-4xl font-bold text-[#F2F4F8] leading-tight">
+                Source-linked briefs are on their way
+              </h1>
+              <p className="mt-4 max-w-2xl text-[#BAC1D2] leading-relaxed">
+                BrieflyQ is rebuilding its daily briefing so that every item links to the court opinion, filing or agency release it describes. New briefs will appear here as they are verified.
+              </p>
+            </section>
+            <Newsletter />
+          </>
+        ) : (
+        <>
         {/* 2-Column Institutional Hero Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-14">
           <HeroMemo post={allPosts[0]} slug={allPosts[0]?.slug} />
@@ -98,6 +115,8 @@ export default function Index() {
 
         {/* Newsletter Syndicate */}
         <Newsletter />
+        </>
+        )}
       </main>
     </div>
   );

@@ -1,6 +1,5 @@
 import Footer from "@/app/_components/footer";
 import Header from "@/app/_components/header";
-import Ticker from "@/app/_components/ticker";
 import SubBar from "@/app/_components/sub-bar";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -111,7 +110,6 @@ export default function RootLayout({
       <body
         className={`${sans.variable} ${newsreader.variable} ${bodoni.variable} font-sans bg-[#080A0E] text-[#F2F4F8] min-h-screen selection:bg-[#D4AF37] selection:text-black antialiased transition-colors duration-300`}
       >
-        <Ticker />
         <Header />
         <SubBar />
         <div id="contentArea" className="min-h-screen">

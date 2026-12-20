@@ -157,7 +157,10 @@ def read_feed(feed):
 def slugify(text, limit=80):
     s = text.lower()
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return s[:limit].rstrip("-")
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    return cut[: cut.rfind("-")] if "-" in cut else cut
 
 
 def sentences(text):
@@ -214,7 +217,7 @@ def build_brief(feed, item, paras):
             ref = m.group(0).strip()
             if ref not in case_refs:
                 case_refs.append(ref)
-    rel_no = re.search(r"(\d{4}-\d{1,4})/?$", item["link"])
+    rel_no = re.search(r"/press-releases/(\d{4}-\d{1,4})(?:-|/|$)", item["link"])
 
     base = slugify(item["title"], 70)
     prefix = feed["short"].lower()

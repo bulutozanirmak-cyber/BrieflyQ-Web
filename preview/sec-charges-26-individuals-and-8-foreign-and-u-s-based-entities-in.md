@@ -24,11 +24,11 @@ Enforcement Division staff in multiple offices investigated these matters, which
 
 ### 02. Terms of the Action
 
-“We welcome companies and investors from around the world to participate in our capital markets. But access to U.S. markets comes with a responsibility to comply with our securities laws,” said Chairman Atkins. “I am pleased to see the Cross-Border Task Force acting quickly and decisively to identify and disrupt bad actors who seek to defraud American investors and undermine the integrity of our markets.”
-
-“The charges announced today demonstrate the SEC’s commitment to identifying and disrupting cross-border threats and reflect the tremendous efforts by the staff to protect U.S. investors and markets by holding individuals and firms accountable,” said David Woodcock, Director of the SEC’s Division of Enforcement. “The Cross-Border Task Force’s work, along with cooperation across domestic and foreign authorities, has strengthened our ability to pursue cross-border misconduct and seek meaningful remedies to prevent further harm.”
-
 “The Cross-Border Task Force is taking a comprehensive approach to protecting U.S. investors and markets from transnational fraud and other misconduct,” added David Morrell, Deputy Director, Northeast, who leads the CBTF. “These actions provide notice that we will pursue not only those who orchestrate and participate in fraudulent schemes, but also the market intermediaries, corporate executives, and other gatekeepers whose misconduct puts investors and market integrity at risk.”
+
+Additionally, in a settled civil action, the SEC filed fraud charges against:
+
+The SEC appreciates the assistance of FINRA, the British Virgin Islands Financial Services Commission, the Monetary Authority of Singapore, the New Zealand Financial Markets Authority, the Hong Kong Securities and Futures Commission, the China Securities Regulatory Commission, and the Bulgarian Financial Supervision Commission, among other authorities and regulators. Cooperation with U.S. and foreign counterparts is critical to the SEC’s efforts to protect U.S. investors and markets and pursue individuals and entities whose conduct crosses national borders.
 
 ### 03. In the Agency's Words
 

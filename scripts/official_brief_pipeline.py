@@ -203,11 +203,12 @@ def build_brief(feed, item, paras):
     rest = paras[used:]
     if rest and used == 0:
         rest = [strip_dateline(rest[0])] + rest[1:]
-    announced = rest[:2]
-    terms = [p for p in rest[2:] if re.search(r"\$|penalt|disgorge|consent|court|order|complaint|judgment|settle|agreed|divest", p, re.I)][:3]
-    quotes = [p for p in paras if ("“" in p or '"' in p) and re.search(r"\bsaid\b|\bstated\b", p)][:2]
+    quotes = [p for p in rest if ("“" in p or '"' in p) and re.search(r"\bsaid\b|\bstated\b", p)][:2]
+    plain = [p for p in rest if p not in quotes]
+    announced = plain[:2]
+    terms = [p for p in plain[2:] if re.search(r"\$|penalt|disgorge|consent|court|order|complaint|judgment|settle|agreed|divest", p, re.I)][:3]
     if not terms:
-        terms = rest[2:4]
+        terms = plain[2:4]
     if len(" ".join(announced + terms).split()) < 80:
         return None, "release text too short for a full brief"
 

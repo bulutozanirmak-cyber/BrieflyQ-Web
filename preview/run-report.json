@@ -1,0 +1,27 @@
+{
+  "run_at": "2026-12-20T07:15:18.713921Z",
+  "user_agent": "BrieflyQ Editorial Desk (+https://brieflyq.com)",
+  "feeds": [
+    {
+      "agency": "SEC",
+      "items": 25
+    },
+    {
+      "agency": "FTC",
+      "items": 10
+    }
+  ],
+  "briefs": [
+    {
+      "slug": "sec-charges-investment-adviser-rtw-with-repeat-beneficial-ownership-re",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "bluf_words": 48
+    },
+    {
+      "slug": "sec-charges-26-individuals-and-8-foreign-and-u-s-based-entities-in-ong",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "bluf_words": 44
+    }
+  ],
+  "skipped": []
+}

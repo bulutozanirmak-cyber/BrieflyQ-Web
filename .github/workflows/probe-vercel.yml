@@ -1,0 +1,22 @@
+name: Probe Vercel project (temporary)
+on:
+  push:
+    branches: [coming-soon]
+    paths: ['.github/workflows/probe-vercel.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read project settings
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          T=team_3e0hSNV68oiftpT0zBPG9MsC; P=prj_NmNoicTMVGzuAcv1X2XARv3jzAOw
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$P?teamId=$T" | jq '{name, ssoProtection, passwordProtection, trustedIps, hasBypass: (.protectionBypass != null), framework}'
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$P/domains?teamId=$T" | jq '[.domains[] | {name, redirect, verified}]'
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v6/deployments?teamId=$T&projectId=$P&target=production&limit=1" | jq '[.deployments[] | {url, state, created}]'
+          DEP=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v6/deployments?teamId=$T&projectId=$P&target=production&limit=1" | jq -r '.deployments[0].uid')
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$DEP?teamId=$T" | jq '{alias}'
+          for h in brieflyq-web.vercel.app; do echo "$h: $(curl -s -o /dev/null -w '%{http_code}' https://$h/)"; done

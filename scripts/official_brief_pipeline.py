@@ -404,6 +404,7 @@ def main():
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--audit", action="store_true", help="check published briefs and exit")
     ap.add_argument("--max", type=int, default=1)
+    ap.add_argument("--only", choices=["SEC", "FTC"], help="read one agency's feed only")
     args = ap.parse_args()
     if args.audit:
         problems = audit_posts()
@@ -415,6 +416,8 @@ def main():
     report = {"run_at": dt.datetime.utcnow().isoformat() + "Z", "user_agent": USER_AGENT, "feeds": [], "briefs": [], "skipped": []}
     made = 0
     for feed in FEEDS:
+        if args.only and feed["short"] != args.only:
+            continue
         try:
             items = read_feed(feed)
             report["feeds"].append({"agency": feed["short"], "items": len(items)})

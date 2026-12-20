@@ -21,10 +21,11 @@ jobs:
           python-version: '3.11'
       - run: pip install pillow
       - run: python scripts/official_brief_pipeline.py --preview preview --max 2 || true
+      - run: python scripts/official_brief_pipeline.py --preview preview-ftc --only FTC --max 1 || true
       - name: Save the preview on this branch
         run: |
           git config user.name "BrieflyQ Editorial Desk"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f preview
+          git add -f preview preview-ftc
           git diff --cached --quiet || git commit -m "Brief preview from live SEC and FTC feeds"
           git push origin HEAD:official-sources-pipeline

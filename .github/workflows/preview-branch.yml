@@ -1,0 +1,30 @@
+name: Brief preview on the work branch (temporary)
+
+# Runs on pushes to the work branch only, makes a draft brief from the live
+# SEC and FTC feeds and saves it on this branch under preview/. It never
+# touches main and never deploys. Delete this file before merging.
+on:
+  push:
+    branches: [official-sources-pipeline]
+    paths: ['scripts/official_brief_pipeline.py', '.github/workflows/preview-branch.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python scripts/official_brief_pipeline.py --preview preview --max 2 || true
+      - name: Save the preview on this branch
+        run: |
+          git config user.name "BrieflyQ Editorial Desk"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f preview
+          git diff --cached --quiet || git commit -m "Brief preview from live SEC and FTC feeds"
+          git push origin HEAD:official-sources-pipeline

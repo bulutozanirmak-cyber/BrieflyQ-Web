@@ -1,8 +1,4 @@
 import HeroMemo from "@/app/_components/hero-memo";
-import RegulatoryRadar from "@/app/_components/regulatory-radar";
-import ArbitrageMatrix from "@/app/_components/arbitrage-matrix";
-import InstitutionalGrid from "@/app/_components/institutional-grid";
-import SovereignWealth from "@/app/_components/sovereign-wealth";
 import DossierArchive from "@/app/_components/dossier-archive";
 import Newsletter from "@/app/_components/newsletter";
 import AdSlot from "@/app/_components/ad-slot";
@@ -21,7 +17,7 @@ export default function Index() {
         name: "What does BrieflyQ cover?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "BrieflyQ provides private institutional intelligence covering the Delaware Court of Chancery, Wall Street M&A litigation, SEC Corporation Finance enforcement, FTC/DOJ antitrust actions, and private credit restructurings.",
+          text: "BrieflyQ publishes briefs on U.S. securities enforcement and antitrust actions, built from the official releases of the SEC and the FTC. Every brief links to the release it quotes.",
         },
       },
       {
@@ -29,7 +25,7 @@ export default function Index() {
         name: "How often is BrieflyQ intelligence updated?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "BrieflyQ updates every business morning at 6:30 AM EST with newly filed judicial memorandum opinions, regulatory enforcement releases, and unsealed dockets.",
+          text: "New briefs appear when the SEC or the FTC publishes a release that meets BrieflyQ's editorial checks.",
         },
       },
       {
@@ -61,17 +57,17 @@ export default function Index() {
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] font-bold text-[10px] uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
-              Wilmington &amp; NY Desk Active
+              Editorial Desk
             </span>
             <span className="text-slate-600 hidden sm:inline">•</span>
             <span className="font-mono text-[#BAC1D2] text-[11px] hidden sm:inline">
-              DELAWARE CHANCERY • S.D.N.Y. • D.C. CIRCUIT • SEC CORP FIN
+              SEC • FTC • OFFICIAL RELEASES
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-medium text-[#7A8294]">
-            <span className="hidden md:inline">Daily Verified Judicial Briefing</span>
+            <span className="hidden md:inline">Source-Linked Briefing</span>
             <span className="text-slate-600 hidden md:inline">•</span>
-            <span className="text-[#D4AF37] font-semibold tracking-wide">Primary Docket Recap</span>
+            <span className="text-[#D4AF37] font-semibold tracking-wide">Primary Source Links</span>
           </div>
         </div>
 
@@ -95,20 +91,10 @@ export default function Index() {
         {/* 2-Column Institutional Hero Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-14">
           <HeroMemo post={allPosts[0]} slug={allPosts[0]?.slug} />
-          <RegulatoryRadar />
         </div>
 
         {/* Institutional Underwriting / Placement Slot */}
         <AdSlot slotType="leaderboard" className="mb-14" />
-
-        {/* Live Delaware Chancery M&A Arbitrage Spread Risk Matrix */}
-        <ArbitrageMatrix />
-
-        {/* 3-Tier Institutional Analyses Grid */}
-        <InstitutionalGrid posts={allPosts.slice(1)} />
-
-        {/* Sovereign Wealth & Cross-Border Governance Monitor */}
-        <SovereignWealth />
 
         {/* Complete Executive Dossiers Index with Instant Search & Category Filter */}
         <DossierArchive />

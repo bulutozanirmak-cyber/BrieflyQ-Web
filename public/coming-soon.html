@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrieflyQ | Coming Soon</title>
+<meta name="description" content="BrieflyQ is preparing its launch: concise briefs on US law and capital, each linked to its official source.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080A0E">
+<meta name="google-site-verification" content="google6a3339ac748273ef">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="preload" href="/coming-soon-assets/bodoni-moda-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/coming-soon-assets/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";font-weight:900;font-style:normal;font-display:swap;src:url(/coming-soon-assets/bodoni-moda-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-style:normal;font-display:swap;src:url(/coming-soon-assets/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-style:normal;font-display:swap;src:url(/coming-soon-assets/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-style:normal;font-display:swap;src:url(/coming-soon-assets/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(/coming-soon-assets/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(/coming-soon-assets/newsreader-latin-400-italic.woff2) format("woff2")}
+
+:root{
+  --obsidian:#080A0E; --surface:#0F1218; --card:#141822; --line:#1A1F2C;
+  --gold:#D4AF37; --gold-hi:#E5C158; --bronze:#C59B27;
+  --text:#F2F4F8; --muted:#8E95A5; --dim:#5D6473;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  min-height:100vh; min-height:100dvh;
+  background:var(--obsidian); color:var(--text);
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  display:flex; flex-direction:column;
+}
+::selection{background:var(--gold);color:#000}
+
+/* Atmosphere: a warm gold glow, a fine ledger grid and a slow light sweep */
+.atmo{position:fixed;inset:0;pointer-events:none;z-index:0}
+.atmo::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(212,175,55,.16), transparent 70%),
+    radial-gradient(40% 35% at 85% 100%, rgba(197,155,39,.08), transparent 70%),
+    radial-gradient(35% 30% at 10% 90%, rgba(60,72,98,.18), transparent 70%);
+}
+.atmo::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(242,244,248,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,244,248,.035) 1px, transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+          mask-image:radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+.sweep{
+  position:fixed;top:0;bottom:0;width:40vw;left:-40vw;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg, transparent, rgba(229,193,88,.05), transparent);
+  animation:sweep 14s ease-in-out infinite;
+}
+@keyframes sweep{0%{transform:translateX(0)}55%,100%{transform:translateX(180vw)}}
+
+/* Frame */
+.frame{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;
+  padding:clamp(20px,4vw,44px) clamp(20px,5vw,64px)}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:10.5px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.top .mark{color:var(--muted)}
+.top .mark b{color:var(--gold);font-weight:800}
+.rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent);margin:0 8px}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:clamp(40px,8vh,96px) 0}
+
+/* BQ insignia, same construction as the site header, scaled up */
+.crest{display:flex;flex-direction:column;align-items:center;opacity:0;animation:rise 1.1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.emblem{
+  position:relative;padding:14px 30px 12px;border-radius:3px;
+  background:linear-gradient(to bottom,#141822,#0F1218 55%,#0A0D13);
+  border:1px solid rgba(212,175,55,.6);
+  box-shadow:0 0 0 1px rgba(212,175,55,.2), 0 0 48px rgba(212,175,55,.22), inset 0 1px 0 rgba(255,255,255,.04);
+  animation:glow 5s ease-in-out 1.2s infinite;
+}
+.emblem i{position:absolute;width:8px;height:8px;border-color:rgba(212,175,55,.55);border-style:solid}
+.emblem i.tl{top:4px;left:4px;border-width:1px 0 0 1px}
+.emblem i.br{bottom:4px;right:4px;border-width:0 1px 1px 0}
+.emblem i.tr{top:4px;right:4px;border-width:1px 1px 0 0;opacity:.35}
+.emblem i.bl{bottom:4px;left:4px;border-width:0 0 1px 1px;opacity:.35}
+.mono{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:900;letter-spacing:-.06em;line-height:.9;
+  font-size:clamp(64px,11vw,104px);color:#fff;display:inline-block;user-select:none}
+.mono span{
+  background:linear-gradient(110deg,var(--bronze) 0%,var(--gold) 35%,#F5DC8A 50%,var(--gold) 65%,var(--bronze) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear 1.4s infinite;
+}
+.word{margin-top:14px;padding-left:.48em;font-size:12px;font-weight:800;letter-spacing:.48em;text-transform:uppercase;color:#A0A7B5}
+
+.divider{display:flex;align-items:center;gap:14px;margin:clamp(34px,6vh,54px) 0 clamp(22px,4vh,30px);
+  opacity:0;animation:rise 1s .45s ease forwards}
+.divider::before,.divider::after{content:"";width:clamp(48px,10vw,120px);height:1px}
+.divider::before{background:linear-gradient(90deg,transparent,rgba(212,175,55,.7))}
+.divider::after{background:linear-gradient(90deg,rgba(212,175,55,.7),transparent)}
+.divider em{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);display:block}
+
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:rise 1s .6s ease forwards}
+h1{
+  font-family:"Newsreader",Georgia,serif;font-weight:400;
+  font-size:clamp(34px,5.6vw,64px);line-height:1.08;letter-spacing:-.015em;
+  margin-top:clamp(18px,3vh,26px);max-width:15ch;
+  opacity:0;animation:rise 1.1s .75s ease forwards;
+}
+h1 em{font-style:italic;color:var(--gold-hi)}
+.lede{margin-top:clamp(18px,3vh,24px);max-width:46ch;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.7;color:var(--muted);
+  opacity:0;animation:rise 1.1s .9s ease forwards}
+
+.status{
+  margin-top:clamp(30px,5vh,44px);display:inline-flex;align-items:center;gap:12px;
+  padding:11px 20px;border:1px solid rgba(212,175,55,.3);border-radius:999px;
+  background:rgba(212,175,55,.06);backdrop-filter:blur(6px);
+  font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--text);
+  opacity:0;animation:rise 1s 1.05s ease forwards;
+}
+.dot{position:relative;width:8px;height:8px}
+.dot::before,.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold)}
+.dot::after{animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+
+.bottom{font-size:10px;letter-spacing:.28em}
+.bottom .pillars{display:flex;gap:14px;flex-wrap:wrap}
+.bottom .pillars span+span::before{content:"•";color:#3A4150;margin-right:14px}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(212,175,55,.2),0 0 48px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,255,255,.04)}
+  50%{box-shadow:0 0 0 1px rgba(229,193,88,.35),0 0 72px rgba(212,175,55,.34),inset 0 1px 0 rgba(255,255,255,.06)}}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+
+@media (max-width:640px){
+  .top .meta,.bottom .pillars{display:none}
+  .bottom{justify-content:center}
+  .rule{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .crest,.divider,.eyebrow,h1,.lede,.status{opacity:1}
+}
+</style>
+</head>
+<body>
+  <div class="atmo" aria-hidden="true"></div>
+  <div class="sweep" aria-hidden="true"></div>
+
+  <div class="frame">
+    <header class="top">
+      <span class="mark">Briefly<b>Q</b></span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="meta">US Law &amp; Capital Intelligence</span>
+    </header>
+
+    <main>
+      <div class="crest" aria-label="BrieflyQ">
+        <div class="emblem">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+          <span class="mono">B<span>Q</span></span>
+        </div>
+        <div class="word">brieflyq</div>
+      </div>
+
+      <div class="divider" aria-hidden="true"><em></em></div>
+
+      <p class="eyebrow">Coming Soon</p>
+      <h1>The official record, <em>briefed.</em></h1>
+      <p class="lede">BrieflyQ is preparing its launch: concise briefs on US law and capital, each one linked to its primary source.</p>
+
+      <div class="status" role="status"><span class="dot" aria-hidden="true"></span>In final preparation</div>
+    </main>
+
+    <footer class="bottom">
+      <span class="pillars"><span>Law</span><span>Capital</span><span>Regulation</span></span>
+      <span>&copy; 2026 BrieflyQ</span>
+    </footer>
+  </div>
+</body>
+</html>

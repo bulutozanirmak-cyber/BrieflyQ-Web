@@ -11,8 +11,6 @@ export default function SubBar() {
           </span>
         </div>
         <div className="flex items-center gap-4 font-medium">
-          <span className="text-[#D4AF37]">Arbitrage Monitor: Active</span>
-          <span className="text-slate-600">|</span>
           <span className="text-[#7A8294]">Primary Judicial Dockets</span>
         </div>
       </div>

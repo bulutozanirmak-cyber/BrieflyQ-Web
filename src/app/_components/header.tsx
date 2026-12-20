@@ -83,49 +83,28 @@ export default function Header() {
           {/* Editorial Navigation Links */}
           <nav className="hidden lg:flex items-center space-x-7 text-xs font-bold uppercase tracking-wider text-[#9FA6B6]">
             <Link
-              href="/#arbitrage-matrix"
+              href="/#dossiers"
               className="text-[#D4AF37] hover:text-white transition-colors flex items-center gap-1.5 font-extrabold relative group/item"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
               </span>
-              <span>Arbitrage Matrix</span>
+              <span>Latest Briefs</span>
             </Link>
-            
+
             <Link
-              href="/#dockets"
+              href="/standards"
               className="hover:text-[#D4AF37] transition-colors relative py-1 text-[#C4C9D4]"
             >
-              Chancery &amp; Dockets
+              Editorial Standards
             </Link>
-            
+
             <Link
-              href="/#capital"
+              href="/about"
               className="hover:text-[#D4AF37] transition-colors relative py-1"
             >
-              Private Credit &amp; M&amp;A
-            </Link>
-            
-            <Link
-              href="/#regulatory"
-              className="hover:text-[#D4AF37] transition-colors relative py-1"
-            >
-              SEC &amp; Antitrust
-            </Link>
-            
-            <Link
-              href="/#sovereign"
-              className="hover:text-[#D4AF37] transition-colors relative py-1"
-            >
-              Sovereign Wealth
-            </Link>
-            
-            <Link
-              href="/#dossiers"
-              className="hover:text-[#D4AF37] transition-colors flex items-center gap-1 relative py-1"
-            >
-              Executive Dossiers
+              About
             </Link>
           </nav>
 

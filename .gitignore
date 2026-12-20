@@ -38,3 +38,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brief previews made by scripts/official_brief_pipeline.py
+/preview*/
